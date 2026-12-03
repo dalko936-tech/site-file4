@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dfrance</title>
+<style>
+:root{--bg:#0b0e14;--card:#151a24;--line:#262d3b;--txt:#f2f5fa;--mut:#8b95a7;--blue:#2f7bff;--blue2:#1b56c9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:16px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+.logo{font-weight:800;font-size:24px}.logo b{color:var(--blue)}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px;margin:6px 0 4px}p{color:var(--mut);margin:0 0 20px}
+.list{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ico{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--blue2));display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;flex:none}
+.info{min-width:0;flex:1}.name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{color:var(--mut);font-size:13px}
+.btn{background:var(--blue);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;font-size:14px;text-decoration:none}
+.btn:hover{background:var(--blue2)}
+.empty{text-align:center;color:var(--mut);padding:50px 10px;border:1px dashed var(--line);border-radius:14px}
+</style></head><body>
+<header><div class="logo">D<b>france</b></div></header>
+<main><h1>Скачать файлы</h1><p>Выбери файл и нажми «Скачать».</p><div class="list" id="list"></div></main>
+<script>
+var L=document.getElementById("list");
+fetch("files.json").then(function(r){return r.json()}).then(function(a){
+  if(!a.length){L.innerHTML='<div class="empty">Файлов пока нет.</div>';return}
+  a.forEach(function(f){
+    var r=document.createElement("div");r.className="row";
+    var ic=document.createElement("div");ic.className="ico";ic.textContent=(f.file.split(".").pop()||"file").slice(0,4).toUpperCase();
+    var i=document.createElement("div");i.className="info";
+    var n=document.createElement("div");n.className="name";n.textContent=f.title;
+    var m=document.createElement("div");m.className="meta";m.textContent=f.size||"";
+    i.appendChild(n);i.appendChild(m);
+    var b=document.createElement("a");b.className="btn";b.textContent="Скачать";
+    b.href="files/"+encodeURIComponent(f.file);b.setAttribute("download",f.file);
+    r.appendChild(ic);r.appendChild(i);r.appendChild(b);L.appendChild(r)})
+}).catch(function(){L.innerHTML='<div class="empty">Не удалось загрузить список файлов.</div>'});
+</script></body></html>
